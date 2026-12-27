@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "1316bf2bb4921bcd949bceae3f87a35e7364b867be1935d430fa2ccb0ef138a6",
-      "source": {
-        "revision": "d5ce1542feedd7dcc2fce7495e9d48d427198912",
-        "path": "README.md",
-        "sha256": "fa6f31e4303e285b748b66d32b1b335a537c385575433b952d06e2290b5c93be",
-        "authors": [
-          "Michael De Vlieger"
-        ],
-        "locator": "Leroy Quet, OEIS A124652, revision sixteen, lines five through seven, Michael De Vlieger’s alternative minimum rule applied to Quet’s sequence.",
-        "prior_credit": "Michael De Vlieger gave this alternative description in April 2024 for the sequence introduced by Leroy Quet in December 2006."
-      },
       "reading": {
         "en": {
           "statement": "For every $n\\ge2$, put $s=\\sum_{i=1}^{n-1}a(i)$. In Quet’s sequence defined by the reduced residue test, $a(n)$ is the least positive integer $k$ absent from all earlier terms for which every prime divisor $p$ of $k$ satisfies $p\\mid s$ or $p>s$.",
@@ -35,7 +23,43 @@
           "title": "De Vlieger 对 Quet 累加和数列的素因子选取规则",
           "value": "核对素因子规则在每一步选出的最小未用正整数是否与 Quet 的规则一致。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Begin at the second term. For a sum of one the test interval includes one. Equality of a prime and the sum is allowed through divisibility. The alternative size comparison is strict.",
+        "correspondence": {
+          "conclusion": "The term selected by the original residue test is the least unused positive candidate satisfying the stated restriction on every prime factor.",
+          "correspondence": "Every update adds all earlier terms to form one sum. The test interval is inclusive and coprimality with the sum selects exactly the required numbers. The candidate is positive, unused anywhere and coprime to each test number. A prime above the sum and all earlier entries qualifies, so the natural infimum selects the least eligible value. Prepending it makes it the head at the new length. The default head is never used at positive lengths. The candidate set uses the actual previous prefix. Membership requires every prime divisor to divide the sum or exceed it. Being the least member asserts both eligibility and minimality. Since the seed is shared, agreement at every such step captures the alternative recurrence.",
+          "definitions": "All term indices and candidates are positive integers. The list for a prefix contains all its entries in reverse order. Its sum includes every earlier entry once. The test numbers are positive and bounded by that sum, while a candidate may exceed it.",
+          "hypotheses": "Start with $a(1)=1$. At every integer $n\\ge2$ form the sum of all preceding terms and its reduced residues\n$$s=\\sum_{i=1}^{n-1}a(i),\\qquad R(s)=\\{r\\in\\mathbb Z:1\\le r\\le s,\\ \\gcd(r,s)=1\\}.$$\nLet $a(n)$ be the least positive integer $k$ absent from $a(1),\\ldots,a(n-1)$ such that $\\gcd(r,k)=1$ for every $r\\in R(s)$. Only $r$ is bounded by $s$. The candidate $k$ may share factors with $s$. A prime larger than $s$ is always available.",
+          "reviewer": "site-review-XMDVeCHaWiLkNwaSI9HLSmQ04LKEyceeeVQVBz_Ioes",
+          "scope": "Begin at the second term. For a sum of one the test interval includes one. Equality of a prime and the sum is allowed through divisibility. The alternative size comparison is strict.",
+          "source_statement": "For every $n\\ge2$, put $s=\\sum_{i=1}^{n-1}a(i)$. In Quet’s sequence defined by the reduced residue test, $a(n)$ is the least positive integer $k$ absent from all earlier terms for which every prime divisor $p$ of $k$ satisfies $p\\mid s$ or $p>s$."
+        },
+        "dependencies": "Natural numbers, coprimality, addition, finite lists, membership, recursion, infimum of a nonempty set of natural numbers, least elements, prime divisors and existence of arbitrarily large primes.",
+        "domains": "All term indices and candidates are positive integers. The list for a prefix contains all its entries in reverse order. Its sum includes every earlier entry once. The test numbers are positive and bounded by that sum, while a candidate may exceed it.",
+        "evidence": {
+          "audit_sha256": "04c0aa2f8f6387017fee8f6fcbf83e567d3c7d1e73015c43c0891044059f7549",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2f1834001e401dfdce66f16239a6775c95d897f90f37b8682b682fcd5972573a"
+        },
+        "nonvacuity": "The first update has sum one and selects two. At step eight the sum is thirty and the selected term is eight. The property is required for all later steps as well.",
+        "preparer": "site-publication-d5ce1542feedd7dcc2fce7495e9d48d427198912",
+        "reviewer": "site-review-XMDVeCHaWiLkNwaSI9HLSmQ04LKEyceeeVQVBz_Ioes",
+        "source_sha256": "fa6f31e4303e285b748b66d32b1b335a537c385575433b952d06e2290b5c93be",
+        "target_digest": "1316bf2bb4921bcd949bceae3f87a35e7364b867be1935d430fa2ccb0ef138a6"
+      },
+      "source": {
+        "authors": [
+          "Michael De Vlieger"
+        ],
+        "locator": "Leroy Quet, OEIS A124652, revision sixteen, lines five through seven, Michael De Vlieger’s alternative minimum rule applied to Quet’s sequence.",
+        "path": "README.md",
+        "prior_credit": "Michael De Vlieger gave this alternative description in April 2024 for the sequence introduced by Leroy Quet in December 2006.",
+        "revision": "d5ce1542feedd7dcc2fce7495e9d48d427198912",
+        "sha256": "fa6f31e4303e285b748b66d32b1b335a537c385575433b952d06e2290b5c93be"
+      },
+      "state": "ready",
+      "target_digest": "1316bf2bb4921bcd949bceae3f87a35e7364b867be1935d430fa2ccb0ef138a6"
     }
   }
 }
