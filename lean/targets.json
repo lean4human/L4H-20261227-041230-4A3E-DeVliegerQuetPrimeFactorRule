@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-041230-4A3E-DeVliegerQuetPrimeFactorRule",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "1316bf2bb4921bcd949bceae3f87a35e7364b867be1935d430fa2ccb0ef138a6",
+      "source": {
+        "revision": "d5ce1542feedd7dcc2fce7495e9d48d427198912",
+        "path": "README.md",
+        "sha256": "fa6f31e4303e285b748b66d32b1b335a537c385575433b952d06e2290b5c93be",
+        "authors": [
+          "Michael De Vlieger"
+        ],
+        "locator": "Leroy Quet, OEIS A124652, revision sixteen, lines five through seven, Michael De Vlieger’s alternative minimum rule applied to Quet’s sequence.",
+        "prior_credit": "Michael De Vlieger gave this alternative description in April 2024 for the sequence introduced by Leroy Quet in December 2006."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every $n\\ge2$, put $s=\\sum_{i=1}^{n-1}a(i)$. In Quet’s sequence defined by the reduced residue test, $a(n)$ is the least positive integer $k$ absent from all earlier terms for which every prime divisor $p$ of $k$ satisfies $p\\mid s$ or $p>s$.",
+          "title": "De Vlieger’s prime factor rule for Quet’s cumulative sum sequence",
+          "value": "Check whether the prime factor rule selects the very same least unused number at every step of Quet’s sequence."
+        },
+        "zh": {
+          "statement": "对每个 $n\\ge2$，记 $s=\\sum_{i=1}^{n-1}a(i)$。在 Quet 用简化剩余系检验定义的数列中，$a(n)$ 是满足下述条件的最小正整数 $k$。它此前没有出现过，且 $k$ 的每个素因子 $p$ 都满足 $p\\mid s$ 或 $p>s$。",
+          "title": "De Vlieger 对 Quet 累加和数列的素因子选取规则",
+          "value": "核对素因子规则在每一步选出的最小未用正整数是否与 Quet 的规则一致。"
+        }
+      }
+    }
+  }
 }
